@@ -50,6 +50,13 @@ app.use("/api/v2/courses", courseRouter_v2);
 app.use("/api/v1/enrollments", enrollmentRouter_v1);
 app.use("/api/v2/enrollments", enrollmentRouter_v2);
 
+app.get("/api/me", (req: Request, res: Response) => {
+  return res.json({
+    success: true,
+    fullName: "Jitphanu Riyasarn",
+    studentId: "680610660"
+  })
+})
 
 // endpoint check middleware
 app.use(notFoundMiddleware);
@@ -58,13 +65,6 @@ app.listen(port, () => {
   console.log(`🚀 Server running on http://localhost:${port}`);
 });
 
-app.get("/api/me", (req: Request, res: Response) => {
-  return res.json({
-    success: true,
-    fullName: "Jitphanu Riyasarn",
-    studentId: "680610660"
-  })
-})
 
 // Export app for vercel deployment
 export default app;

@@ -44,19 +44,20 @@ app.get("/me", (req: Request, res: Response) => {
   });
 });
 
+app.get("/api/me", (req: Request, res: Response) => {
+  return res.status(200).json({
+    success: true,
+    fullName: "Jitphanu Riyasarn",
+    studentId: "680610660"
+  })
+})
+
 app.use("/api/v2/students", studentRouter_v2);
 app.use("/api/v3/students", studentRouter_v3);
 app.use("/api/v2/courses", courseRouter_v2);
 app.use("/api/v1/enrollments", enrollmentRouter_v1);
 app.use("/api/v2/enrollments", enrollmentRouter_v2);
 
-app.get("/api/me", (req: Request, res: Response) => {
-  return res.json({
-    success: true,
-    fullName: "Jitphanu Riyasarn",
-    studentId: "680610660"
-  })
-})
 
 // endpoint check middleware
 app.use(notFoundMiddleware);

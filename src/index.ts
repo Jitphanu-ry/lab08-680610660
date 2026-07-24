@@ -58,7 +58,6 @@ app.use("/api/v2/courses", courseRouter_v2);
 app.use("/api/v1/enrollments", enrollmentRouter_v1);
 app.use("/api/v2/enrollments", enrollmentRouter_v2);
 
-
 // endpoint check middleware
 app.use(notFoundMiddleware);
 

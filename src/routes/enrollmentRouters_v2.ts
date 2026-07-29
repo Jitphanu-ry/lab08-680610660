@@ -109,7 +109,7 @@ router.delete("/", (req: Request, res: Response) => {
                 const delete_Enroll = enrollments.splice(findIndex,1);
                 const courseidx = student.courses?.findIndex((c)=>c=== enroll.courseId);
                 if(courseidx){
-                    const delete_Course = student.courses?.splice(courseidx,0);
+                    const delete_Course = student.courses?.splice(courseidx,1);
                 } 
                 return res.status(200).json({
                     success: true,
